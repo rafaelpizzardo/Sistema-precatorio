@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kuara"
+version = "0.1.0"
+description = "Plataforma de antecipação de precatórios"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    # ── Web ─────────────────────────────────────────────────
+    "fastapi==0.111.0",
+    "uvicorn[standard]==0.29.0",
+    "python-multipart==0.0.9",
+    "jinja2==3.1.4",
+
+    # ── Database ────────────────────────────────────────────
+    "sqlalchemy[asyncio]==2.0.30",
+    "aiomysql==0.2.0",
+    "alembic==1.13.1",
+
+    # ── Configuração ────────────────────────────────────────
+    "pydantic==2.7.1",
+    "pydantic-settings==2.2.1",
+
+    # ── Auth ────────────────────────────────────────────────
+    "python-jose[cryptography]==3.3.0",
+    "passlib[bcrypt]==1.7.4",
+
+    # ── Redis ───────────────────────────────────────────────
+    "redis[asyncio]==5.0.4",
+
+    # ── Celery ──────────────────────────────────────────────
+    "celery[redis]==5.3.6",
+    "flower==2.0.1",
+
+    # ── Storage ─────────────────────────────────────────────
+    "minio==7.2.7",
+    "aiofiles==23.2.1",
+
+    # ── PDF ─────────────────────────────────────────────────
+    "weasyprint==62.3",
+
+    # ── Email ───────────────────────────────────────────────
+    "aiosmtplib==3.0.1",
+
+    # ── IA ──────────────────────────────────────────────────
+    "anthropic==0.26.1",
+
+    # ── Logging ─────────────────────────────────────────────
+    "structlog==24.2.0",
+    "rich==13.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.2.0",
+    "pytest-asyncio==0.23.6",
+    "pytest-cov==5.0.0",
+    "httpx==0.27.0",
+    "factory-boy==3.3.0",
+    "faker==25.0.0",
+    "ruff==0.4.4",
+    "mypy==1.10.0",
+    "pre-commit==3.7.1",
+]
+
+[project.scripts]
+kuara = "app.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+# ── Ruff ────────────────────────────────────────────────────────────────────
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+# ── Pytest ──────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+# ── Mypy ────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
