@@ -15,7 +15,7 @@ def calcular_atualizacao(valor_original: float, meses: int) -> float:
         Valor atualizado em reais.
     """
     if valor_original < 0:
-        raise ValueError("O valor orignal não pode ser negativo.")
+        raise ValueError("O valor original não pode ser negativo.")
     if meses < 0:
         raise ValueError("O número de meses não pode ser negativo.")
 
