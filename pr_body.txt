@@ -1,0 +1,19 @@
+## Resumo
+
+- Corrige typo na mensagem de erro em `calculadora.py`: `orignal` → `original`
+
+## O que mudou
+
+Arquivo `calculadora.py`, linha 19:
+
+```
+- raise ValueError("O valor orignal não pode ser negativo.")
++ raise ValueError("O valor original não pode ser negativo.")
+```
+
+## Plano de testes
+
+- [ ] Confirmar que `calcular_atualizacao(-1, 0)` lança `ValueError` com a mensagem correta
+- [ ] Confirmar que o restante do comportamento da função não foi alterado
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
